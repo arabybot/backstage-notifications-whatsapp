@@ -1,0 +1,39 @@
+{
+  "name": "@arabybot/backstage-plugin-notifications-backend-module-whatsapp",
+  "version": "1.0.0",
+  "description": "Sends Backstage notifications to people and on-call phones on WhatsApp",
+  "keywords": ["backstage", "backstage-plugin", "notifications", "whatsapp", "alerts", "on-call", "arabybot"],
+  "homepage": "https://arabybot.com/integrations/backstage",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/backstage-notifications-whatsapp.git" },
+  "bugs": "https://github.com/arabybot/backstage-notifications-whatsapp/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "backstage": {
+    "role": "backend-plugin-module",
+    "pluginId": "notifications",
+    "pluginPackage": "@backstage/plugin-notifications-backend"
+  },
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": ["index.js", "index.d.ts", "processor.js", "config.d.ts"],
+  "configSchema": "config.d.ts",
+  "engines": { "node": ">=20" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "test": "node --test --test-force-exit test/processor.test.js test/backend.test.js",
+    "types": "tsc -p test"
+  },
+  "peerDependencies": {
+    "@backstage/backend-plugin-api": "^1.4.0",
+    "@backstage/plugin-catalog-node": ">=1.17.1 <5",
+    "@backstage/plugin-notifications-node": ">=0.2.16 <1"
+  },
+  "devDependencies": {
+    "@backstage/backend-plugin-api": "^1.4.0",
+    "@backstage/backend-test-utils": "^1.6.0",
+    "@backstage/plugin-catalog-node": ">=1.17.1 <5",
+    "@backstage/plugin-notifications-backend": ">=0.5.7 <1",
+    "@backstage/plugin-notifications-node": ">=0.2.16 <1",
+    "typescript": "^5.0.0"
+  }
+}

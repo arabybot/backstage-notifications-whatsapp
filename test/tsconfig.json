@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "es2022", "module": "esnext", "moduleResolution": "bundler", "esModuleInterop": true, "strict": true, "noEmit": true, "skipLibCheck": true, "types": [] },
+  "files": ["types.ts", "../config.d.ts"]
+}

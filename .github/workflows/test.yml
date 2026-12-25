@@ -1,0 +1,39 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "20 6 * * 3"
+
+permissions:
+  contents: read
+
+jobs:
+  backstage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: "Backstage of June 2025", node: 20, api: 1.4.0, catalog: 1.17.1, notify: 0.2.16, backend: 0.5.7, test: 1.6.0, defaults: 0.11.0 }
+          - { name: "Backstage of December 2025", node: 22, api: 1.6.0, catalog: 1.20.1, notify: 0.2.22, backend: 0.6.1, test: 1.10.2, defaults: 0.14.0 }
+          - { name: "the newest Backstage", node: 24, api: latest, catalog: latest, notify: latest, backend: latest, test: latest, defaults: latest }
+    name: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: >
+          npm install --no-audit --no-fund --legacy-peer-deps
+          @backstage/backend-plugin-api@${{ matrix.api }}
+          @backstage/plugin-catalog-node@${{ matrix.catalog }}
+          @backstage/plugin-notifications-node@${{ matrix.notify }}
+          @backstage/plugin-notifications-backend@${{ matrix.backend }}
+          @backstage/backend-test-utils@${{ matrix.test }}
+          @backstage/backend-defaults@${{ matrix.defaults }}
+      - run: npm test
+      - run: npm run types
